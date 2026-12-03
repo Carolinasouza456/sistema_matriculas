@@ -1,0 +1,37 @@
+@startuml arquitetura
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle uml2
+
+node "Navegador" {
+  component "Front-end\nReact + Vite" as Front
+}
+node "Servidor (JDK 25 / Spring Boot 4)" {
+  package "security" { 
+    component "Autenticação" as Seg
+  }
+  package "controller" {
+    component "Controllers REST" as Ctrl
+  }
+  package "service" {
+    component "Regras de negócio" as Serv
+  }
+  package "repository" {
+    component "Spring Data MongoDB" as Repo
+  }
+  package "model" {
+    component "Entidades" as Model
+  }
+}
+database "MongoDB Atlas" as Mongo
+cloud "Sistema de Cobranças" as Cob
+
+Front --> Seg : HTTP + JSON
+Seg --> Ctrl
+Ctrl --> Serv
+Serv --> Repo
+Serv ..> Model
+Repo ..> Model
+Repo --> Mongo
+Serv --> Cob : notificação
+@enduml

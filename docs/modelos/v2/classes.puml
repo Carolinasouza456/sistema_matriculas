@@ -1,0 +1,165 @@
+@startuml classes
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "model" {
+  abstract class Usuario {
+    - id : String
+    - nome : String
+    - login : String {unique}
+    - senhaHash : String
+    - perfil : Perfil
+  }
+  class Aluno {
+    - numeroMatricula : String
+    - cursoId : String
+  }
+  class Professor
+  class Secretaria
+  enum Perfil {
+    ALUNO
+    PROFESSOR
+    SECRETARIA
+  }
+  class Sessao {
+    - token : String
+    - usuarioId : String
+    - expiraEm : Instant
+    + expirada(agora : Instant) : boolean
+  }
+
+  class Disciplina {
+    - id : String
+    - codigo : String {unique}
+    - nome : String
+  }
+  class Curso {
+    - id : String
+    - nome : String
+    - numeroCreditos : int
+    - disciplinaIds : List<String>
+  }
+  class Curriculo {
+    - id : String
+    - cursoId : String
+    - semestre : String
+  }
+  class OfertaDisciplina {
+    - id : String
+    - curriculoId : String
+    - disciplinaId : String
+    - professorId : String
+    - totalInscritos : int
+    - status : StatusOferta
+    + {static} MINIMO_ALUNOS : int = 3
+    + {static} MAXIMO_ALUNOS : int = 60
+    + temVaga() : boolean
+    + atingiuMinimo() : boolean
+    + encerrarInscricoes() : void
+  }
+  enum StatusOferta {
+    ABERTA
+    ATIVA
+    CANCELADA
+  }
+  class PeriodoMatricula {
+    - id : String
+    - semestre : String {unique}
+    - dataInicio : LocalDate
+    - dataFim : LocalDate
+    - encerrado : boolean
+    + estaAberto(hoje : LocalDate) : boolean
+    + venceu(hoje : LocalDate) : boolean
+    + encerrar() : void
+  }
+
+  class Matricula {
+    - id : String
+    - versao : Long
+    - alunoId : String
+    - semestre : String
+    + {static} MAXIMO_OBRIGATORIAS : int = 4
+    + {static} MAXIMO_OPTATIVAS : int = 2
+    + adicionarItem(ofertaId : String, tipo : TipoEscolha) : void
+    + removerItem(ofertaId : String) : void
+    + contar(tipo : TipoEscolha) : long
+    + itensConfirmados() : List<ItemMatricula>
+    + marcarDisciplinaCancelada(ofertaId : String) : void
+  }
+  class ItemMatricula {
+    - ofertaId : String
+    - tipo : TipoEscolha
+    - status : StatusItem
+  }
+  enum TipoEscolha {
+    OBRIGATORIA
+    OPTATIVA
+  }
+  enum StatusItem {
+    CONFIRMADA
+    DISCIPLINA_CANCELADA
+  }
+  class NotificacaoCobranca {
+    - id : String
+    - alunoNome : String
+    - numeroMatricula : String
+    - semestre : String
+    - disciplinas : List<String>
+    - notificadoEm : Instant
+  }
+}
+
+package "service" {
+  interface SistemaCobranca <<externo>> {
+    + notificar(notificacao : NotificacaoCobranca) : void
+  }
+  class SistemaCobrancaSimulado {
+    + notificar(notificacao : NotificacaoCobranca) : void
+  }
+  class NotificadorCobranca {
+    + notificar(aluno : Aluno, matricula : Matricula) : void
+  }
+  class MatriculaService {
+    + painel(alunoId : String) : PainelAlunoView
+    + matricular(alunoId : String, form : InscricaoForm) : PainelAlunoView
+    + cancelar(alunoId : String, ofertaId : String) : PainelAlunoView
+  }
+  class PeriodoService {
+    + criar(form : PeriodoForm) : PeriodoView
+    + encerrar(id : String) : PeriodoView
+    + encerrarVencidos() : void
+  }
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+Usuario ..> Perfil
+Sessao "0..*" --> "1" Usuario
+
+Curso "1..*" o-- "1..*" Disciplina
+Aluno "0..*" --> "1" Curso
+Curso "1" -- "0..*" Curriculo
+Curriculo "1" *-- "1..*" OfertaDisciplina
+OfertaDisciplina "0..*" --> "1" Disciplina
+OfertaDisciplina "0..*" --> "1" Professor
+OfertaDisciplina ..> StatusOferta
+Curriculo "0..*" .. "1" PeriodoMatricula : mesmo semestre
+
+Aluno "1" -- "0..*" Matricula
+Matricula "1" *-- "0..6" ItemMatricula
+ItemMatricula "0..60" --> "1" OfertaDisciplina
+ItemMatricula ..> TipoEscolha
+ItemMatricula ..> StatusItem
+
+SistemaCobranca <|.. SistemaCobrancaSimulado
+NotificadorCobranca --> SistemaCobranca
+NotificadorCobranca ..> NotificacaoCobranca
+MatriculaService ..> NotificadorCobranca
+PeriodoService ..> NotificadorCobranca
+MatriculaService ..> Matricula
+PeriodoService ..> PeriodoMatricula
+SistemaCobrancaSimulado ..> NotificacaoCobranca
+@enduml

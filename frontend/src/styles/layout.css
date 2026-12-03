@@ -1,0 +1,273 @@
+/* moldura das telas logadas */
+.aplicacao {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'lateral topo'
+    'lateral conteudo';
+  min-height: 100vh;
+}
+
+.lateral {
+  grid-area: lateral;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.035) 31px 32px),
+    var(--lateral);
+  color: var(--lateral-texto);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem;
+}
+
+.marca-selo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: var(--acento);
+  color: #fff;
+  flex: none;
+}
+
+.marca-nome {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.marca-nome small {
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lateral-suave);
+  margin-top: 0.2rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--raio);
+  color: var(--lateral-texto);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu a.ativo {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--acento);
+}
+
+.menu a:focus-visible {
+  outline-color: #fff;
+}
+
+.lateral-rodape {
+  margin-top: auto;
+  padding: 0.85rem 0.9rem;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--raio);
+  font-size: 0.8rem;
+  color: var(--lateral-suave);
+}
+
+.topo {
+  grid-area: topo;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 0.7rem clamp(1rem, 3vw, 2.5rem);
+  background: color-mix(in srgb, var(--papel) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo-esquerda {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+}
+
+.topo-marca {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.topo-direita {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.usuario-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.usuario-dados {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.usuario-dados small {
+  color: var(--tinta-suave);
+  font-size: 0.78rem;
+}
+
+.conteudo {
+  grid-area: conteudo;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cabecalho-pagina h1::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: var(--acento);
+}
+
+.cabecalho-descricao {
+  margin-top: 0.6rem;
+  max-width: 46rem;
+  color: var(--tinta-suave);
+}
+
+.cabecalho-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.botao-menu {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .aplicacao {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'topo'
+      'conteudo';
+  }
+
+  .topo {
+    justify-content: space-between;
+    padding-block: 0.55rem;
+  }
+
+  .topo-esquerda {
+    display: flex;
+    margin-right: 0;
+  }
+
+  .botao-menu {
+    display: inline-flex;
+  }
+
+  .usuario-dados {
+    display: none;
+  }
+
+  .lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    width: min(18rem, 84vw);
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    box-shadow: var(--sombra-alta);
+  }
+
+  .menu-aberto .lateral {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
+  }
+
+  .menu-aberto::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(8, 16, 20, 0.55);
+  }
+
+  .menu-aberto .lateral {
+    z-index: 41;
+  }
+}

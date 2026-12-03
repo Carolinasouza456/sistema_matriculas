@@ -1,0 +1,61 @@
+.indicador-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.indicador-link:hover {
+  border-color: var(--primaria);
+  transform: translateY(-1px);
+}
+
+.painel-periodo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.painel-semestre {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.painel-vagas {
+  min-width: 11rem;
+}
+
+.fluxo {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1.25rem 1.4rem 1.4rem;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.fluxo li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: passo;
+}
+
+.fluxo li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--primaria-clara);
+  color: var(--primaria);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+}

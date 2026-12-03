@@ -1,0 +1,61 @@
+@startuml casos-de-uso
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuário" as Usuario
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Secretaria" as Secretaria
+actor "Relógio do\nsistema" as Relogio <<agendador>>
+actor "Sistema de\nCobranças" as Cobranca <<externo>>
+
+Aluno -up-|> Usuario
+Professor -up-|> Usuario
+Secretaria -up-|> Usuario
+
+rectangle "Sistema de Matrículas" {
+  usecase "Fazer login\ne sair" as UC01
+  usecase "Manter cursos" as UC02
+  usecase "Manter disciplinas" as UC03
+  usecase "Manter professores" as UC04
+  usecase "Manter alunos" as UC05
+  usecase "Gerar currículo\ndo semestre" as UC06
+  usecase "Gerenciar período\nde matrículas" as UC07
+  usecase "Encerrar período e\nativar ou cancelar\ndisciplinas" as UC08
+  usecase "Consultar currículo\ne vagas" as UC09
+  usecase "Matricular-se em\ndisciplina" as UC10
+  usecase "Cancelar matrícula" as UC11
+  usecase "Consultar resultado\nda matrícula" as UC12
+  usecase "Consultar alunos\nmatriculados" as UC13
+  usecase "Notificar cobrança" as UC14
+  usecase "Consultar cobranças\nenviadas" as UC15
+}
+
+Usuario -- UC01
+Secretaria -- UC02
+Secretaria -- UC03
+Secretaria -- UC04
+Secretaria -- UC05
+Secretaria -- UC06
+Secretaria -- UC07
+Secretaria -- UC15
+Aluno -- UC09
+Aluno -- UC10
+Aluno -- UC11
+Aluno -- UC12
+Professor -- UC13
+
+UC07 ..> UC08 : <<include>>
+Relogio -- UC08
+UC10 ..> UC14 : <<include>>
+UC11 ..> UC14 : <<include>>
+UC08 ..> UC14 : <<include>>
+UC14 -- Cobranca
+
+note bottom of UC01
+  Todos os demais casos de uso
+  exigem usuário autenticado.
+end note
+@enduml

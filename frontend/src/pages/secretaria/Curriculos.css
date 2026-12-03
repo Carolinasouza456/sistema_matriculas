@@ -1,0 +1,57 @@
+.curriculo-curso {
+  font-weight: 400;
+  color: var(--tinta-suave);
+}
+
+.curriculo-vagas {
+  min-width: 11rem;
+}
+
+.oferta-grupo {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.oferta-grupo legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.oferta-lista {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.6rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.oferta-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 14rem);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.oferta-linha:last-child {
+  border-bottom: none;
+}
+
+.oferta-desmarcada .marca-linha {
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+}
+
+@media (max-width: 640px) {
+  .oferta-linha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    padding: 0.5rem;
+  }
+}

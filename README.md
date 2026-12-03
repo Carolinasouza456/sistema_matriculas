@@ -488,7 +488,7 @@ O front-end não tem testes automatizados. Ele foi conferido no navegador, com u
 
 ## Autores
 
-Lina, estudante de Engenharia de Software da PUC Minas.
+Carolina Almeida Mendes de Souza, estudante de Engenharia de Software da PUC Minas.
 
 ## Agradecimentos
 
@@ -498,5 +498,3 @@ Lina, estudante de Engenharia de Software da PUC Minas.
 ## Licença
 
 Projeto acadêmico, desenvolvido para a disciplina DIAW na PUC Minas, para fins educacionais.
-#   s i s t e m a _ m a t r i c u l a s  
- 

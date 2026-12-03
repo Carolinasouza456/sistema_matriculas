@@ -1,0 +1,39 @@
+@startuml arquitetura
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle uml2
+
+node "Navegador" {
+  component "Front-end\nReact + Vite" as Front
+}
+node "Servidor (JDK 25 / Spring Boot 4)" {
+  package "security / config" {
+    component "CORS + FiltroToken\n(token Bearer)" as Seg
+  }
+  package "controller" {
+    component "Controllers REST\n/api/auth, /api/secretaria,\n/api/aluno, /api/professor" as Ctrl
+  }
+  package "service" {
+    component "Regras de negócio" as Serv
+    component "Agendador\n(@Scheduled)" as Agenda
+    component "NotificadorCobranca" as Notif
+  }
+  package "repository" {
+    component "Spring Data MongoDB" as Repo
+  }
+}
+database "MongoDB Atlas" as Mongo {
+  collections "usuarios\nsessoes\ncursos\ndisciplinas" as Col1
+  collections "curriculos\nofertas\nperiodos\nmatriculas\ncobrancas" as Col2
+}
+cloud "Sistema de Cobranças\n(interface SistemaCobranca)" as Cob
+
+Front --> Seg : HTTP + JSON
+Seg --> Ctrl
+Ctrl --> Serv
+Agenda --> Serv : encerra períodos vencidos
+Serv --> Repo
+Serv --> Notif
+Repo --> Mongo
+Notif --> Cob : lista final de disciplinas
+@enduml

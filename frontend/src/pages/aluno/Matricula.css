@@ -1,0 +1,149 @@
+.contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.contador-rotulo {
+  font-weight: 600;
+}
+
+.contador-pontos {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.ponto {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid var(--linha-forte);
+}
+
+.ponto-cheio {
+  background: var(--primaria);
+  border-color: var(--primaria);
+}
+
+.contador-valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+}
+
+.resultado-aluno {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+}
+
+.filtro {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.2rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  background: var(--cartao);
+}
+
+.filtro-botao {
+  padding: 0.35rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+
+.filtro-botao[aria-pressed='true'] {
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+}
+
+.disciplinas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.disciplina {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.disciplina-minha {
+  border-color: var(--primaria);
+  box-shadow: inset 4px 0 0 var(--primaria), var(--sombra);
+}
+
+.disciplina-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.disciplina h3 {
+  font-size: 1.2rem;
+}
+
+.disciplina-professor {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.disciplina-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--linha-forte);
+}
+
+.disciplina-minha .disciplina-acoes {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.disciplina-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.disciplina-motivo {
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .disciplinas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contador {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+  }
+}

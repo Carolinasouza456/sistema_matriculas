@@ -1,0 +1,141 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.login-marca {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--lateral);
+  color: #fff;
+}
+
+/* a folha de caderno: linhas azuis e a margem vermelha */
+.login-caderno {
+  position: relative;
+  width: min(32rem, 100%);
+  padding: 2.5rem 2rem 2.5rem 4.2rem;
+  border-radius: var(--raio-grande);
+  background:
+    linear-gradient(to right, transparent 3.1rem, rgba(228, 100, 80, 0.7) 3.1rem 3.18rem, transparent 3.18rem),
+    repeating-linear-gradient(to bottom, transparent 0 2.1rem, rgba(140, 190, 215, 0.22) 2.1rem 2.15rem),
+    #1b3b48;
+  box-shadow: var(--sombra-alta);
+  transform: rotate(-1deg);
+}
+
+.login-selo {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0b595;
+}
+
+.login-caderno h1 {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  color: #fff;
+}
+
+.login-lema {
+  margin: 0.75rem 0 1.75rem;
+  color: #c6d8de;
+  max-width: 24rem;
+}
+
+.login-regras {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-regras li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.login-regras strong {
+  min-width: 2.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  line-height: 1;
+  color: #f0b595;
+}
+
+.login-regras span {
+  color: #dbe7ea;
+}
+
+.login-painel {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.login-formulario {
+  width: min(24rem, 100%);
+}
+
+.login-ajuda {
+  margin-top: 0.35rem;
+  color: var(--tinta-suave);
+}
+
+.login-enviar {
+  width: 100%;
+  min-height: 2.9rem;
+}
+
+.login-demo {
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--linha-forte);
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.login-demo p {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 800px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-marca {
+    padding: 1.25rem 1rem;
+  }
+
+  .login-caderno {
+    padding: 1.4rem 1.25rem 1.4rem 3.6rem;
+    transform: none;
+  }
+
+  .login-lema {
+    margin-bottom: 1rem;
+  }
+
+  .login-regras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+  }
+
+  .login-regras li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .login-regras strong {
+    font-size: 1.5rem;
+  }
+
+  .login-regras span {
+    font-size: 0.82rem;
+  }
+}

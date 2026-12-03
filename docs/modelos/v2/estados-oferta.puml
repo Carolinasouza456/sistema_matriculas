@@ -1,0 +1,17 @@
+@startuml estados-oferta
+skinparam monochrome true
+skinparam shadowing false
+
+[*] --> ABERTA : currículo gerado
+ABERTA --> ABERTA : aluno se matricula ou cancela\n(até 60 alunos)
+ABERTA --> ATIVA : fim do período com 3 ou mais alunos
+ABERTA --> CANCELADA : fim do período com menos de 3 alunos
+CANCELADA --> [*] : matrículas viram DISCIPLINA_CANCELADA
+ATIVA --> [*]
+
+note right of ABERTA
+  Com 60 alunos as inscrições fecham.
+  O período termina na data final ou
+  quando a secretaria o encerra.
+end note
+@enduml

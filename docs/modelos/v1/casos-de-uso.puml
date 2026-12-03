@@ -1,0 +1,51 @@
+@startuml casos-de-uso
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuário" as Usuario
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Secretaria" as Secretaria
+actor "Sistema de\nCobranças" as Cobranca <<externo>>
+
+Aluno -up-|> Usuario
+Professor -up-|> Usuario
+Secretaria -up-|> Usuario
+
+rectangle "Sistema de Matrículas" {
+  usecase "Fazer login" as UC01
+  usecase "Manter cursos" as UC02
+  usecase "Manter disciplinas" as UC03
+  usecase "Manter professores" as UC04
+  usecase "Manter alunos" as UC05
+  usecase "Gerar currículo\ndo semestre" as UC06
+  usecase "Gerenciar período\nde matrículas" as UC07
+  usecase "Ativar ou cancelar\ndisciplinas" as UC08
+  usecase "Matricular-se em\ndisciplina" as UC09
+  usecase "Cancelar matrícula" as UC10
+  usecase "Consultar alunos\nmatriculados" as UC11
+  usecase "Notificar cobrança" as UC12
+}
+
+Usuario -- UC01
+Secretaria -- UC02
+Secretaria -- UC03
+Secretaria -- UC04
+Secretaria -- UC05
+Secretaria -- UC06
+Secretaria -- UC07
+Aluno -- UC09
+Aluno -- UC10
+Professor -- UC11
+
+UC07 ..> UC08 : <<include>>
+UC09 ..> UC12 : <<include>>
+UC12 -- Cobranca
+
+note bottom of UC01
+  Todos os demais casos de uso
+  exigem usuário autenticado.
+end note
+@enduml

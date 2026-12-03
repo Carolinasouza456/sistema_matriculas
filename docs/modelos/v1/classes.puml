@@ -1,0 +1,102 @@
+@startuml classes
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario {
+  - id : String
+  - nome : String
+  - login : String
+  - senhaHash : String
+  + {abstract} getPerfil() : Perfil
+}
+class Aluno {
+  - numeroMatricula : String
+}
+class Professor
+class Secretaria
+enum Perfil {
+  ALUNO
+  PROFESSOR
+  SECRETARIA
+}
+
+class Curso {
+  - id : String
+  - nome : String
+  - numeroCreditos : int
+}
+class Disciplina {
+  - id : String
+  - codigo : String
+  - nome : String
+}
+class Curriculo {
+  - id : String
+  - semestre : String
+}
+class OfertaDisciplina {
+  - id : String
+  - status : StatusOferta
+  + {static} MINIMO_ALUNOS : int = 3
+  + {static} MAXIMO_ALUNOS : int = 60
+  + temVaga() : boolean
+  + atingiuMinimo() : boolean
+  + ativar() : void
+  + cancelar() : void
+}
+enum StatusOferta {
+  ABERTA
+  ATIVA
+  CANCELADA
+}
+class PeriodoMatricula {
+  - id : String
+  - semestre : String
+  - dataInicio : LocalDate
+  - dataFim : LocalDate
+  - encerrado : boolean
+  + estaAberto(hoje : LocalDate) : boolean
+  + encerrar() : void
+}
+class Matricula {
+  - id : String
+  - semestre : String
+  + {static} MAXIMO_OBRIGATORIAS : int = 4
+  + {static} MAXIMO_OPTATIVAS : int = 2
+  + adicionarItem(ofertaId : String, tipo : TipoEscolha) : void
+  + removerItem(ofertaId : String) : void
+  + contar(tipo : TipoEscolha) : long
+}
+class ItemMatricula {
+  - ofertaId : String
+  - tipo : TipoEscolha
+}
+enum TipoEscolha {
+  OBRIGATORIA
+  OPTATIVA
+}
+interface SistemaCobranca <<externo>> {
+  + notificar(matricula : Matricula) : void
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+Usuario ..> Perfil
+
+Curso "1..*" o-- "1..*" Disciplina
+Aluno "0..*" --> "1" Curso
+Curso "1" -- "0..*" Curriculo
+Curriculo "1" *-- "1..*" OfertaDisciplina
+OfertaDisciplina "0..*" --> "1" Disciplina
+OfertaDisciplina "0..*" --> "1" Professor
+OfertaDisciplina ..> StatusOferta
+Curriculo "0..*" -- "1" PeriodoMatricula : mesmo semestre
+Aluno "1" -- "0..*" Matricula
+Matricula "1" *-- "0..6" ItemMatricula
+ItemMatricula "0..60" --> "1" OfertaDisciplina
+ItemMatricula ..> TipoEscolha
+Matricula ..> SistemaCobranca : notifica
+@enduml

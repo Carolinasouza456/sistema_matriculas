@@ -1,0 +1,55 @@
+.turmas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turma {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--linha);
+  border-top: 4px solid var(--acento);
+  border-radius: var(--raio-grande);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.turma-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--acento-texto);
+  font-weight: 600;
+}
+
+.turma h2 {
+  font-size: 1.25rem;
+}
+
+.turma-curso {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.turma-botao {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.alunos-tabela {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .turmas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

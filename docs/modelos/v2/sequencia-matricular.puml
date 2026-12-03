@@ -1,0 +1,30 @@
+@startuml sequencia-matricular
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor Aluno
+participant "Front-end" as Front
+participant "MatriculaController" as Ctrl
+participant "MatriculaService" as Serv
+participant "Matricula" as Mat
+participant "OfertaRepository" as Ofertas
+participant "MatriculaRepository" as Matriculas
+participant "NotificadorCobranca" as Notif
+participant "Sistema de Cobranças" as Cob
+
+Aluno -> Front : clica em "Matricular (1ª opção)"
+Front -> Ctrl : POST /api/aluno/matricula/itens\n{ofertaId, tipo}
+Ctrl -> Serv : matricular(alunoId, form)
+Serv -> Serv : exige período aberto e\ndisciplina do currículo do aluno
+Serv -> Mat : adicionarItem(ofertaId, tipo)
+note right: recusa se já matriculado\nou se passar de 4 obrigatórias / 2 optativas
+Serv -> Ofertas : ocuparVaga(ofertaId, 60)
+note right: $inc atômico só se totalInscritos < 60\n(devolve 0 quando a turma está lotada)
+Serv -> Matriculas : save(matricula)
+Serv -> Notif : notificar(aluno, matricula)
+Notif -> Cob : notificar(NotificacaoCobranca)
+Serv --> Ctrl : PainelAlunoView
+Ctrl --> Front : 200 + painel atualizado
+Front --> Aluno : mostra a matrícula e avisa a cobrança
+@enduml

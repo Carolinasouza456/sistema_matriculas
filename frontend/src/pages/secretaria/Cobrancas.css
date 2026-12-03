@@ -1,0 +1,15 @@
+.cobranca-disciplinas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .cobranca-disciplinas {
+    text-align: right;
+  }
+}
